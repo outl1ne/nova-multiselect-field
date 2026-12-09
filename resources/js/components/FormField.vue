@@ -109,7 +109,9 @@
 import { DependentFormField, HandlesValidationErrors } from 'laravel-nova';
 import HandlesFieldValue from '../mixins/HandlesFieldValue';
 import Multiselect from 'vue-multiselect/src/Multiselect';
-import VueDraggable from 'vuedraggable';
+// Import from source: the prebuilt dist bundles Vue CLI's current-script polyfill,
+// which scans the whole page's HTML with a backtracking RegExp when Nova boots
+import VueDraggable from 'vuedraggable/src/vuedraggable';
 import debounce from 'lodash/debounce';
 
 export default {
