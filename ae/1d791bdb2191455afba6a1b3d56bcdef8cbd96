@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_80f372d8ec46c4::t_3fe5d3324d27ee 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ae1d791bdb2191455afba6a1b3d56bcdef8cbd96",
+  "prompts": {},
+  "sessions": {
+    "s_80f372d8ec46c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a23d48e5-0424-4280-a3bb-6aa6b6783d19",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Tarvo Reinpalu <tarvo@versioon.ee>"
+    }
+  }
+}
