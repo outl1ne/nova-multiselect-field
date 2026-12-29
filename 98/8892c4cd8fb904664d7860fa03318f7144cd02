@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_80f372d8ec46c4::t_6729d5a84e702e 8-17
+README.md
+  s_80f372d8ec46c4::t_aabf599bc3ac89 91-101
+dist/css/entry.css
+  s_80f372d8ec46c4::t_e89cb4bd4a160d 1
+dist/js/entry.js
+  s_80f372d8ec46c4::t_3fe86fd03d3b8c 2
+resources/js/components/FormField.vue
+  s_80f372d8ec46c4::t_56b716cb846000 14,260-264
+resources/js/components/FormFieldOption.vue
+  s_80f372d8ec46c4::t_7dc3daef7551b9 4
+src/Multiselect.php
+  s_80f372d8ec46c4::t_9de9c8467cbfa4 36,46,57
+tests/Unit/MultiselectTest.php
+  s_80f372d8ec46c4::t_ccc7b2f15cd13e 56-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "988892c4cd8fb904664d7860fa03318f7144cd02",
+  "prompts": {},
+  "sessions": {
+    "s_80f372d8ec46c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a23d48e5-0424-4280-a3bb-6aa6b6783d19",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Tarvo Reinpalu <tarvo@versioon.ee>"
+    }
+  }
+}
