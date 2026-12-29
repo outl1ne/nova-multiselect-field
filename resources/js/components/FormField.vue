@@ -11,6 +11,7 @@
           @search-change="tryToFetchOptions"
           track-by="value"
           label="label"
+          :custom-label="getSearchableLabel"
           :group-label="isOptionGroups ? 'label' : void 0"
           :group-values="isOptionGroups ? 'values' : void 0"
           :group-select="currentField.groupSelect || false"
@@ -254,6 +255,11 @@ export default {
       } else {
         formData.append(attribute, (this.value && this.value.value) || '');
       }
+    },
+
+    // Only used for searching, the visible labels are rendered in the slots
+    getSearchableLabel({ label, searchText }) {
+      return searchText ? `${label} ${searchText}` : label;
     },
 
     handleChange(value) {

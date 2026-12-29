@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Options can now have a `subtitle`, displayed below the label, and a `searchText` to be found by text that isn't displayed
+
+### Changed
+
+- Options given as arrays without a `group` are no longer displayed under an empty group
+
 ## [5.1.2] - 27-04-2026
 
 ### Changed
