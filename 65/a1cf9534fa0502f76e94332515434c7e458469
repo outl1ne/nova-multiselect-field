@@ -1,0 +1,23 @@
+CHANGELOG.md
+  s_80f372d8ec46c4::t_1be4ddfb3e921f 18-22
+dist/js/entry.js
+  s_80f372d8ec46c4::t_1063431cabc080 2
+resources/js/components/FormField.vue
+  s_80f372d8ec46c4::t_a2c04338d3e735 58,237-242,281-282,285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65a1cf9534fa0502f76e94332515434c7e458469",
+  "prompts": {},
+  "sessions": {
+    "s_80f372d8ec46c4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a23d48e5-0424-4280-a3bb-6aa6b6783d19",
+        "model": "unknown"
+      },
+      "human_author": "Tarvo Reinpalu <tarvo@versioon.ee>"
+    }
+  }
+}
