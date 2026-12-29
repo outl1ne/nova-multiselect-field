@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.2.0] - 29-12-2026
+
+### Added
+
+- Options can now have a `subtitle`, displayed below the label, and a `searchText` to be found by text that isn't displayed
+
+### Changed
+
+- Options given as arrays without a `group` are no longer displayed under an empty group
+
+### Fixed
+
+- The selection is no longer lost when a field in `dependsOn()` changes and the selected option is still available
+- Clearing the field with the × button now notifies the fields that depend on it
+
 ## [5.1.2] - 27-04-2026
 
 ### Changed

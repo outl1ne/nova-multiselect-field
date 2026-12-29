@@ -88,6 +88,17 @@ In this example (from Nova docs), all values are grouped by the `group` key:
 ])
 ```
 
+### Subtitles and additional search text
+
+An option can also be an array with a `subtitle` that is displayed below the label, and a `searchText` that isn't displayed but can be searched by. Searching looks at the `label` and the `searchText`, not the `subtitle`. Both work with option groups too, but not with `api` or `asyncResource`.
+
+```php
+->options([
+    'EE' => ['label' => 'Estonia', 'subtitle' => 'Northern Europe', 'searchText' => 'Eesti Viro Igaunija'],
+    'LV' => ['label' => 'Latvia', 'subtitle' => 'Northern Europe', 'searchText' => 'Läti Latvija'],
+])
+```
+
 ### Dependencies
 
 You can make a Multiselect depend on another by using `optionsDependOn`. The value from the `optionsDependOn` Multiselect has to be the key to the options and the value must be a key-value dictionary of options as usual.

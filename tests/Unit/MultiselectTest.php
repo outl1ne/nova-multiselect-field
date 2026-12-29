@@ -53,4 +53,23 @@ class MultiselectTest extends TestCase
         $this->assertTrue(count($options[0]['values']) == 2);
         $this->assertTrue(Arr::has($options[0]['values'][0], ["label", "value"]));
     }
+
+    public function test_it_should_support_options_with_subtitle_and_search_text(): void
+    {
+        $extras = ['subtitle' => 'Northern Europe', 'searchText' => 'Eesti'];
+
+        $field = Multiselect::make('Country', 'country')
+            ->options(['EE' => ['label' => 'Estonia', ...$extras], 'LV' => 'Latvia']);
+
+        $this->assertEquals([
+            ['label' => 'Estonia', 'value' => 'EE', ...$extras],
+            ['label' => 'Latvia', 'value' => 'LV'],
+        ], Arr::get($field->meta(), 'options'));
+
+        $field->options(['EE' => ['label' => 'Estonia', 'group' => 'Baltics', ...$extras]]);
+
+        $this->assertEquals([
+            ['label' => 'Baltics', 'values' => [['label' => 'Estonia', 'value' => 'EE', ...$extras]]],
+        ], Arr::get($field->meta(), 'options'));
+    }
 }

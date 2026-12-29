@@ -33,7 +33,7 @@ class Multiselect extends Field implements RelatableField
         $options = collect($options ?: []);
 
         $isOptionGroup = $options->contains(function ($label, $value) {
-            return is_array($label);
+            return is_array($label) && isset($label['group']);
         });
 
         if ($isOptionGroup) {
@@ -43,7 +43,7 @@ class Multiselect extends Field implements RelatableField
                 })
                 ->groupBy('group')
                 ->map(function ($value, $key) {
-                    return ['label' => $key, 'values' => $value->map->only(['label', 'value'])->toArray()];
+                    return ['label' => $key, 'values' => $value->map->only(['label', 'value', 'subtitle', 'searchText'])->toArray()];
                 })
                 ->values()
                 ->toArray();
@@ -54,7 +54,7 @@ class Multiselect extends Field implements RelatableField
 
         return $this->withMeta([
             'options' => $options->map(function ($label, $value) {
-                return ['label' => $label, 'value' => $value];
+                return (is_array($label) ? $label : ['label' => $label]) + ['value' => $value];
             })->values()->all(),
         ]);
     }
