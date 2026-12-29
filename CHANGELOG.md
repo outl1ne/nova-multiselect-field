@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Options given as arrays without a `group` are no longer displayed under an empty group
 
+### Fixed
+
+- The selection is no longer lost when a field in `dependsOn()` changes and the selected option is still available
+- Clearing the field with the × button now notifies the fields that depend on it
+
 ## [5.1.2] - 27-04-2026
 
 ### Changed

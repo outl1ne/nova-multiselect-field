@@ -55,7 +55,7 @@
             <div
               class="multiselect__clear"
               v-if="currentField.nullable && (isMultiselect ? value.length : value)"
-              @mousedown.prevent.stop="value = isMultiselect ? [] : null"
+              @mousedown.prevent.stop="handleChange(isMultiselect ? [] : null)"
             />
           </template>
 
@@ -234,7 +234,12 @@ export default {
       }
 
       // Emit new value so fields down the line also get refreshed
-      this.currentField.value = !this.value ? '' : this.isMultiselect ? this.value.map(v => v.value) : this.value.value;
+      this.currentField.value = this.getRawValue();
+    },
+
+    getRawValue() {
+      if (!this.value) return '';
+      return this.isMultiselect ? this.value.map(v => v.value) : this.value.value;
     },
 
     fillIfVisible(formData, attribute) {
@@ -273,12 +278,11 @@ export default {
       }
 
       this.value = value;
+      // Nova restores the value from here when a field in dependsOn() changes
+      this.currentField.value = this.getRawValue();
       this.$nextTick(() => this.repositionDropdown());
       Nova.$emit(`multiselect-${this.field.attribute}-input`, this.value);
-      this.emitFieldValueChange(
-        this.field.attribute,
-        !this.value ? '' : this.isMultiselect ? this.value.map(v => v.value) : this.value.value
-      );
+      this.emitFieldValueChange(this.field.attribute, this.currentField.value);
     },
 
     handleOpen() {
